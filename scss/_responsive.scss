@@ -1,0 +1,44 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Global fluid tweaks per breakpoint ------------------------------------------
+
+@include m.bp-down(lg) {
+  .hero { text-align: center; }
+  .hero__visual { margin-top: 3rem; }
+  .hero__ctas { justify-content: center; }
+  .hero__meta { justify-content: center; }
+  .feature-block {
+    &__visual { order: -1 !important; margin-bottom: 2.5rem; }
+  }
+  .workflow-line { display: none; }
+}
+
+@include m.bp-down(md) {
+  .section-head { text-align: center; }
+  .section-head__actions { justify-content: center; }
+  .navbar-nexora .nav-cta { display: none; }
+  .stat-block { margin-bottom: 2rem; }
+  .stat-block:last-child { margin-bottom: 0; }
+  .pricing-card--featured { transform: none !important; }
+  .footer-nexora__grid { text-align: center; }
+  .footer-nexora__col { margin-bottom: 2rem; }
+}
+
+@include m.bp-down(sm) {
+  .btn-nexora { width: 100%; }
+  .hero__ctas .btn-nexora { width: auto; }
+  .cta-banner__actions .btn-nexora { width: 100%; }
+}
+
+// Reduced motion --------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .float-anim { animation: none !important; }
+}

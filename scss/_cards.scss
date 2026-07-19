@@ -1,0 +1,277 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// Base glass card ----------------------------------------------------------------
+.glass-card {
+  @include m.glass();
+  border-radius: v.$radius-lg;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: v.$gradient-surface;
+    pointer-events: none;
+    opacity: .6;
+  }
+}
+
+// Solution card (6-grid) -----------------------------------------------------------
+.solution-card {
+  @extend .glass-card;
+  padding: 2.1rem 1.9rem;
+  height: 100%;
+  @include m.card-hover-lift;
+
+  &__icon {
+    width: 54px;
+    height: 54px;
+    border-radius: v.$radius-sm;
+    background: v.$glow-color-soft;
+    border: 1px solid v.$border-green;
+    @include m.flex-center;
+    color: v.$primary-green;
+    margin-bottom: 1.5rem;
+
+    svg { width: 26px; height: 26px; }
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: 1.2rem;
+    color: v.$white;
+    margin-bottom: .65rem;
+  }
+
+  &__text {
+    color: v.$gray-text;
+    font-size: .93rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+
+  &__tag {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: v.$font-mono;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: v.$secondary-green;
+  }
+}
+
+// Stat card -------------------------------------------------------------------------
+.stat-block {
+  text-align: center;
+  padding-inline: 1rem;
+
+  &__num {
+    font-family: v.$font-display;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    @include m.text-gradient;
+    line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+    gap: .1rem;
+  }
+
+  &__label {
+    margin-top: .65rem;
+    color: v.$gray-text;
+    font-size: .88rem;
+    letter-spacing: .02em;
+  }
+}
+
+// Pricing card ------------------------------------------------------------------------
+.pricing-card {
+  @extend .glass-card;
+  padding: 2.5rem 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform v.$transition-base, box-shadow v.$transition-base, border-color v.$transition-base;
+
+  &:hover { transform: translateY(-6px); }
+
+  &--featured {
+    border-color: v.$border-green;
+    box-shadow: v.$shadow-glow-md;
+    background: linear-gradient(180deg, rgba(0,255,102,.07) 0%, rgba(255,255,255,.03) 40%);
+    position: relative;
+
+    @include m.bp-up(lg) {
+      transform: scale(1.045);
+      z-index: 2;
+      &:hover { transform: scale(1.045) translateY(-6px); }
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: v.$gradient-primary;
+    color: #06140B;
+    font-family: v.$font-mono;
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .4rem 1rem;
+    border-radius: v.$radius-pill;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__plan {
+    font-family: v.$font-mono;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: v.$gray-text;
+    margin-bottom: 1rem;
+  }
+
+  &__price {
+    display: flex;
+    align-items: flex-end;
+    gap: .35rem;
+    margin-bottom: .25rem;
+
+    .amount {
+      font-family: v.$font-display;
+      font-size: 2.9rem;
+      font-weight: 700;
+      color: v.$white;
+      line-height: 1;
+    }
+    .cycle {
+      color: v.$gray-text;
+      font-size: .9rem;
+      padding-bottom: .35rem;
+    }
+  }
+
+  &__desc {
+    color: v.$gray-text;
+    font-size: .9rem;
+    margin-bottom: 1.75rem;
+  }
+
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    flex-grow: 1;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      padding-block: .55rem;
+      border-top: 1px solid v.$border-soft;
+      color: v.$white;
+      font-size: .9rem;
+
+      &:first-child { border-top: none; }
+
+      svg {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        color: v.$primary-green;
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+// Testimonial card ----------------------------------------------------------------------
+.testimonial-card {
+  @extend .glass-card;
+  padding: 2.1rem;
+  height: 100%;
+  @include m.glow-border-hover;
+
+  &__quote {
+    color: v.$white;
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+
+    &::before {
+      content: '\201C';
+      color: v.$primary-green;
+      font-family: v.$font-display;
+      font-size: 2rem;
+      line-height: 0;
+      display: block;
+      margin-bottom: .75rem;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+  }
+
+  &__avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid v.$border-green;
+  }
+
+  &__name {
+    color: v.$white;
+    font-weight: 600;
+    font-size: .92rem;
+  }
+
+  &__role {
+    color: v.$gray-text;
+    font-size: .8rem;
+  }
+}
+
+// Feature icon-list item ------------------------------------------------------------------
+.feature-point {
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+  padding-block: .6rem;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: v.$glow-color-soft;
+    border: 1px solid v.$border-green;
+    @include m.flex-center;
+    color: v.$primary-green;
+
+    svg { width: 18px; height: 18px; }
+  }
+
+  &__title {
+    color: v.$white;
+    font-weight: 600;
+    font-size: .98rem;
+    margin-bottom: .2rem;
+  }
+
+  &__text {
+    color: v.$gray-text;
+    font-size: .88rem;
+    margin: 0;
+    line-height: 1.6;
+  }
+}

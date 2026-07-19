@@ -1,0 +1,65 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.btn-nexora {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  font-family: v.$font-body;
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .01em;
+  padding: .9rem 1.85rem;
+  border-radius: v.$radius-pill;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform v.$transition-fast, box-shadow v.$transition-base, background v.$transition-base, border-color v.$transition-base, color v.$transition-base;
+  isolation: isolate;
+
+  &:focus-visible { @include m.focus-ring; }
+
+  // Primary — neon green filled ------------------------------------------------
+  &--primary {
+    background: v.$gradient-primary;
+    color: #06140B;
+    box-shadow: 0 0 0 0 rgba(0,255,102,0);
+
+    &:hover, &:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: v.$shadow-glow-md;
+    }
+    &:active { transform: translateY(0); }
+  }
+
+  // Secondary — transparent with green border ------------------------------------
+  &--secondary {
+    background: transparent;
+    color: v.$white;
+    border-color: v.$border-green;
+
+    &:hover, &:focus-visible {
+      background: v.$glow-color-soft;
+      border-color: v.$primary-green;
+      box-shadow: v.$shadow-glow-sm;
+      transform: translateY(-2px);
+    }
+  }
+
+  // Ghost / text link with arrow ---------------------------------------------------
+  &--ghost {
+    background: transparent;
+    color: v.$primary-green;
+    padding: .5rem 0;
+    border-radius: 0;
+
+    .icon-arrow { transition: transform v.$transition-fast; }
+    &:hover .icon-arrow { transform: translateX(4px); }
+  }
+
+  &--block { width: 100%; }
+  &--sm { padding: .65rem 1.35rem; font-size: .85rem; }
+}

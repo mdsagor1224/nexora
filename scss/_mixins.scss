@@ -1,0 +1,104 @@
+@use 'variables' as v;
+
+// Glassmorphism ---------------------------------------------------------------
+@mixin glass($bg: v.$glass-bg, $blur: 18px) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid v.$border-soft;
+}
+
+// Green glow border on hover --------------------------------------------------
+@mixin glow-border-hover {
+  transition: border-color v.$transition-base, box-shadow v.$transition-base, transform v.$transition-base;
+  &:hover {
+    border-color: v.$border-green;
+    box-shadow: v.$shadow-glow-sm;
+  }
+}
+
+// Section spacing ---------------------------------------------------------------
+@mixin section-padding {
+  padding-block: v.$space-section;
+}
+
+// Flex helpers ------------------------------------------------------------------
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @if $gap != 0 { gap: $gap; }
+}
+
+@mixin flex-between($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  @if $gap != 0 { gap: $gap; }
+}
+
+// Eyebrow / kicker label ---------------------------------------------------------
+@mixin eyebrow {
+  font-family: v.$font-mono;
+  font-size: v.$fs-eyebrow;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: v.$primary-green;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+// Responsive breakpoint mixin (mobile-first) --------------------------------------
+@mixin bp-up($bp) {
+  @if $bp == sm { @media (min-width: v.$bp-sm) { @content; } }
+  @if $bp == md { @media (min-width: v.$bp-md) { @content; } }
+  @if $bp == lg { @media (min-width: v.$bp-lg) { @content; } }
+  @if $bp == xl { @media (min-width: v.$bp-xl) { @content; } }
+  @if $bp == xxl { @media (min-width: v.$bp-xxl) { @content; } }
+}
+
+@mixin bp-down($bp) {
+  @if $bp == sm { @media (max-width: (v.$bp-sm - 1)) { @content; } }
+  @if $bp == md { @media (max-width: (v.$bp-md - 1)) { @content; } }
+  @if $bp == lg { @media (max-width: (v.$bp-lg - 1)) { @content; } }
+  @if $bp == xl { @media (max-width: (v.$bp-xl - 1)) { @content; } }
+}
+
+// Text gradient ------------------------------------------------------------------
+@mixin text-gradient {
+  background: v.$gradient-primary;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// Card lift on hover --------------------------------------------------------------
+@mixin card-hover-lift {
+  transition: transform v.$transition-base, box-shadow v.$transition-base, border-color v.$transition-base;
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: v.$shadow-elevated, v.$shadow-glow-sm;
+    border-color: v.$border-green;
+  }
+}
+
+// Reveal-on-scroll base state -----------------------------------------------------
+@mixin reveal-base {
+  opacity: 0;
+  transition: opacity .8s v.$ease-out-soft, transform .8s v.$ease-out-soft;
+}
+
+// Focus ring for accessibility -----------------------------------------------------
+@mixin focus-ring {
+  outline: 2px solid v.$primary-green;
+  outline-offset: 3px;
+}
+
+// Custom scrollbar (component-level) ------------------------------------------------
+@mixin thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: v.$secondary-green transparent;
+  &::-webkit-scrollbar { width: 6px; height: 6px; }
+  &::-webkit-scrollbar-thumb { background: v.$secondary-green; border-radius: 10px; }
+}
